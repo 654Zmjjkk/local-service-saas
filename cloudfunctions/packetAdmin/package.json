@@ -1,0 +1,9 @@
+{
+  "name": "packetAdmin",
+  "version": "1.0.0",
+  "description": "店长端商品管理：列表 / 改价 / 上下架 / 换封面",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

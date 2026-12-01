@@ -1,0 +1,89 @@
+<view class="page">
+  <!-- 还没申请 -->
+  <block wx:if="{{!carrier}}">
+    <view class="header">
+      <text class="title">申请成为打手</text>
+      <text class="hint">提交后需要店长审核，通过后才能接单</text>
+    </view>
+    <view class="card">
+      <view class="card-main">
+        <input
+          class="input"
+          placeholder="你的昵称（12 字以内）"
+          maxlength="12"
+          value="{{nickname}}"
+          bindinput="onNickInput"
+        />
+      </view>
+    </view>
+    <button class="btn" bindtap="onJoin">提交申请</button>
+  </block>
+
+  <!-- 已申请但未通过 -->
+  <block wx:elif="{{!approved}}">
+    <view class="header">
+      <text class="title">{{carrier.status === 2 ? '申请未通过' : '等待审核'}}</text>
+      <text class="hint">{{carrier.nickname}}</text>
+    </view>
+    <view class="card">
+      <view class="card-main">
+        <text class="card-desc" wx:if="{{carrier.status === 2}}">你的打手申请被拒绝了。如有疑问，请联系店长。</text>
+        <text class="card-desc" wx:else>申请已提交，店长通过后你就能在这里看到可抢的订单。</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{carrier.status !== 2}}">
+      这一页会自动刷新
+      <text>\n下拉或稍等片刻</text>
+    </view>
+  </block>
+
+  <!-- 已通过 -->
+  <block wx:else>
+    <view class="header">
+      <text class="title">接单台</text>
+      <text class="hint">{{carrier.nickname}} · 分成 {{carrier.commission_rate}}%</text>
+    </view>
+
+    <view class="section-title">可抢订单（{{pool.length}}）</view>
+    <view wx:if="{{pool.length === 0}}" class="empty">暂时没有待抢订单</view>
+    <view class="card" wx:for="{{pool}}" wx:key="_id">
+      <view class="card-main" data-id="{{item._id}}" bindtap="goDetail">
+        <text class="card-title">{{item.packet_snapshot.title}}</text>
+        <text class="card-desc">{{item.order_no}} · ¥{{item.amount / 100}}</text>
+      </view>
+      <view class="card-side">
+        <view
+          class="btn-sm"
+          data-action="accept"
+          data-id="{{item._id}}"
+          catchtap="onAction"
+        >抢单</view>
+      </view>
+    </view>
+
+    <view class="section-title">我的任务（{{tasks.length}}）</view>
+    <view wx:if="{{tasks.length === 0}}" class="empty">还没有接过单</view>
+    <view class="card" wx:for="{{tasks}}" wx:key="_id">
+      <view class="card-main" data-id="{{item._id}}" bindtap="goDetail">
+        <text class="card-title">{{item.packet_snapshot.title}}</text>
+        <text class="card-desc">{{item.status}} · ¥{{item.amount / 100}}</text>
+      </view>
+      <view class="card-side">
+        <view
+          wx:if="{{item.status === '已接单'}}"
+          class="btn-sm"
+          data-action="start"
+          data-id="{{item._id}}"
+          catchtap="onAction"
+        >开始</view>
+        <view
+          wx:if="{{item.status === '服务中'}}"
+          class="btn-sm"
+          data-action="finish"
+          data-id="{{item._id}}"
+          catchtap="onAction"
+        >完成</view>
+      </view>
+    </view>
+  </block>
+</view>

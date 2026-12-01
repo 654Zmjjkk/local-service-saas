@@ -1,0 +1,74 @@
+<view class="page">
+  <view class="header">
+    <view class="header-row">
+      <text class="title">{{shopName}}</text>
+      <text class="link" bindtap="goAdmin">店长入口</text>
+    </view>
+    <text class="hint">{{openid ? '已登录' : '未登录'}}</text>
+  </view>
+
+  <view class="notice">
+    <text class="notice-icon">!</text>
+    <text class="notice-text">{{notice}}</text>
+  </view>
+
+  <view class="games">
+    <view class="game {{platform === '' ? 'game-on' : ''}}" data-p="" bindtap="switchPlatform">全部</view>
+    <view
+      class="game {{platform === item ? 'game-on' : ''}}"
+      wx:for="{{platforms}}"
+      wx:key="*this"
+      data-p="{{item}}"
+      bindtap="switchPlatform"
+    >{{item}}</view>
+  </view>
+
+  <scroll-view class="cats" scroll-x enable-flex>
+    <view class="cat {{category === '' ? 'cat-on' : ''}}" data-c="" bindtap="switchCat">全部</view>
+    <view
+      class="cat {{category === item ? 'cat-on' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="*this"
+      data-c="{{item}}"
+      bindtap="switchCat"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <view wx:elif="{{packets.length === 0}}" class="empty">
+    这里还没有商品
+    <text>\n换个平台或分类看看</text>
+  </view>
+
+  <view class="list">
+    <view
+      class="card"
+      wx:for="{{packets}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="goDetail"
+    >
+      <image
+        wx:if="{{item.cover}}"
+        class="thumb"
+        src="{{item.cover}}"
+        mode="aspectFill"
+      />
+      <view
+        wx:else
+        class="thumb thumb-empty"
+      >{{item.platform || '商品'}}</view>
+
+      <view class="card-main">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-desc">{{item.desc}}</text>
+      </view>
+      <view class="card-side">
+        <text class="price">¥{{item.price / 100}}</text>
+        <text class="origin-price" wx:if="{{item.original_price}}">¥{{item.original_price / 100}}</text>
+        <text class="unit">{{item.platform}} · {{item.duration_min}}分钟</text>
+      </view>
+    </view>
+  </view>
+</view>

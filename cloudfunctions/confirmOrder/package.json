@@ -1,0 +1,9 @@
+{
+  "name": "confirmOrder",
+  "version": "1.0.0",
+  "description": "用户确认服务完成",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

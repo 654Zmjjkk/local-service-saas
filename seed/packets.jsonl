@@ -1,0 +1,5 @@
+{"title":"陪练服务 30 分钟","desc":"单人预约，30 分钟（示例数据）","price":3000,"duration_min":30,"mode":"标准","difficulty":"普通","sort":1,"status":1,"shop_id":"demo-shop"}
+{"title":"陪练服务 60 分钟","desc":"单人预约，60 分钟（示例数据）","price":5800,"duration_min":60,"mode":"标准","difficulty":"普通","sort":2,"status":1,"shop_id":"demo-shop"}
+{"title":"组队服务 60 分钟","desc":"双人组队，60 分钟（示例数据）","price":8800,"duration_min":60,"mode":"组队","difficulty":"普通","sort":3,"status":1,"shop_id":"demo-shop"}
+{"title":"陪练服务 120 分钟","desc":"单人预约，120 分钟（示例数据）","price":10800,"duration_min":120,"mode":"标准","difficulty":"进阶","sort":4,"status":1,"shop_id":"demo-shop"}
+{"title":"组队服务 120 分钟","desc":"双人组队，120 分钟（示例数据）","price":16800,"duration_min":120,"mode":"组队","difficulty":"进阶","sort":5,"status":1,"shop_id":"demo-shop"}

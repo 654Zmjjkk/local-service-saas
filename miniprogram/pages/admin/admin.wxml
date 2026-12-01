@@ -1,0 +1,136 @@
+<view class="page">
+  <!-- 未授权 -->
+  <block wx:if="{{!authorized}}">
+    <view class="header">
+      <text class="title">店长入口</text>
+      <text class="hint">输入管理码查看经营数据与结算</text>
+    </view>
+    <view class="card">
+      <view class="card-main">
+        <input
+          class="input"
+          password
+          placeholder="管理码（演示：888888）"
+          value="{{code}}"
+          bindinput="onCodeInput"
+        />
+      </view>
+    </view>
+    <button class="btn" bindtap="onAuth">进入</button>
+  </block>
+
+  <!-- 已授权 -->
+  <block wx:else>
+    <view class="header">
+      <text class="title">经营看板</text>
+      <text class="hint">已完成 {{orderCount}} 单 · 流水 ¥{{totalAmount / 100}}</text>
+    </view>
+
+    <view class="tabs">
+      <view
+        class="tab {{period === 'week' ? 'tab-on' : ''}}"
+        data-period="week"
+        bindtap="switchPeriod"
+      >本周</view>
+      <view
+        class="tab {{period === 'month' ? 'tab-on' : ''}}"
+        data-period="month"
+        bindtap="switchPeriod"
+      >本月</view>
+    </view>
+
+    <view class="section-title">打手分成（{{items.length}} 人）</view>
+    <view wx:if="{{items.length === 0}}" class="empty">本期还没有已完成的订单</view>
+    <view class="card" wx:for="{{items}}" wx:key="carrier_id">
+      <view class="card-main">
+        <text class="card-title">{{item.carrier_name}}</text>
+        <text class="card-desc">{{item.order_count}} 单 · 流水 ¥{{item.amount / 100}} · 分成 {{item.rate}}%</text>
+      </view>
+      <view class="card-side">
+        <text class="price">¥{{item.payable / 100}}</text>
+        <text class="unit">应得</text>
+      </view>
+    </view>
+
+    <button class="btn" bindtap="onGenerate" disabled="{{items.length === 0}}">生成结算单</button>
+
+    <view class="section-title">历史结算单（{{settlements.length}}）</view>
+    <view wx:if="{{settlements.length === 0}}" class="empty">还没有生成过结算单</view>
+    <view class="card" wx:for="{{settlements}}" wx:key="_id">
+      <view class="card-main">
+        <text class="card-title">{{item.period === 'month' ? '月结' : '周结'}} · {{item.order_count}} 单</text>
+        <text class="card-desc">{{item.status}}</text>
+      </view>
+      <view class="card-side">
+        <text class="price">¥{{item.total_amount / 100}}</text>
+      </view>
+    </view>
+
+    <view class="section-title">打手审核（{{carriers.length}}）</view>
+    <view wx:if="{{carriers.length === 0}}" class="empty">还没有人申请</view>
+    <view class="card" wx:for="{{carriers}}" wx:key="_id">
+      <view class="card-main">
+        <text class="card-title">{{item.nickname}}</text>
+        <text class="card-desc">{{item.status === 1 ? '已通过' : (item.status === 2 ? '已拒绝' : '待审核')}} · 分成 {{item.commission_rate}}%</text>
+      </view>
+      <view class="card-side">
+        <view
+          wx:if="{{item.status !== 1}}"
+          class="btn-sm row-btn"
+          data-id="{{item._id}}"
+          catchtap="onApprove"
+        >通过</view>
+        <view
+          wx:if="{{item.status === 0}}"
+          class="btn-sm row-btn btn-gray"
+          data-id="{{item._id}}"
+          catchtap="onReject"
+        >拒绝</view>
+        <view
+          class="btn-sm row-btn"
+          data-id="{{item._id}}"
+          data-rate="{{item.commission_rate}}"
+          catchtap="onSetRate"
+        >分成</view>
+      </view>
+    </view>
+
+    <view class="section-title">商品管理（{{packets.length}}）</view>
+    <view class="card" wx:for="{{packets}}" wx:key="_id">
+      <image
+        wx:if="{{item.cover}}"
+        class="thumb-sm"
+        src="{{item.cover}}"
+        mode="aspectFill"
+      />
+      <view
+        wx:else
+        class="thumb-sm thumb-empty"
+      >无图</view>
+
+      <view class="card-main">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-desc">¥{{item.price / 100}} · {{item.platform || '未设置'}} · {{item.category || '未分类'}} · {{item.status === 1 ? '上架中' : '已下架'}}</text>
+      </view>
+    </view>
+
+    <view class="section-title">商品操作</view>
+    <view class="card" wx:for="{{packets}}" wx:key="_id">
+      <view class="card-main">
+        <text class="card-title">{{item.title}}</text>
+      </view>
+      <view class="card-side">
+        <view class="btn-sm row-btn" data-id="{{item._id}}" catchtap="onChangeCover">换图</view>
+        <view class="btn-sm row-btn" data-id="{{item._id}}" data-price="{{item.price}}" catchtap="onChangePrice">改价</view>
+        <view class="btn-sm row-btn" data-id="{{item._id}}" data-origin="{{item.original_price}}" catchtap="onChangeOrigin">原价</view>
+        <view class="btn-sm row-btn" data-id="{{item._id}}" data-platform="{{item.platform}}" catchtap="onTogglePlatform">{{item.platform || '端游'}}→</view>
+        <view
+          class="btn-sm row-btn {{item.status === 1 ? 'btn-gray' : ''}}"
+          data-id="{{item._id}}"
+          data-status="{{item.status}}"
+          catchtap="onToggle"
+        >{{item.status === 1 ? '下架' : '上架'}}</view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,60 @@
+<view class="page">
+  <view wx:if="{{!packet}}" class="empty">
+    没有找到该商品
+    <text>\n请返回首页重新选择</text>
+  </view>
+
+  <block wx:else>
+    <image
+      wx:if="{{packet.cover}}"
+      class="cover"
+      src="{{packet.cover}}"
+      mode="aspectFill"
+    />
+
+    <view class="header">
+      <text class="title">{{packet.title}}</text>
+      <text class="hint">{{packet.desc}}</text>
+    </view>
+
+    <view class="card">
+      <view class="card-main">
+        <view class="row">
+          <text class="row-label">平台</text>
+          <text class="row-value">{{packet.platform || '未设置'}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">分类</text>
+          <text class="row-value">{{packet.category || '未分类'}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">服务时长</text>
+          <text class="row-value">{{packet.duration_min}} 分钟</text>
+        </view>
+        <view class="row">
+          <text class="row-label">模式</text>
+          <text class="row-value">{{packet.mode}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">难度</text>
+          <text class="row-value">{{packet.difficulty}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">金额</text>
+          <text class="row-value">¥{{packet.price / 100}}
+            <text class="origin-price" wx:if="{{packet.original_price}}">¥{{packet.original_price / 100}}</text>
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <button
+      class="btn"
+      bindtap="onSubmit"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+    >立即下单</button>
+
+    <view class="contact" bindtap="onContact">下单前有疑问？联系店长</view>
+  </block>
+</view>

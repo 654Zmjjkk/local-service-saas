@@ -1,0 +1,8 @@
+node_modules/
+miniprogram_npm/
+project.private.config.json
+.DS_Store
+desktop.ini
+
+# 本地配置：含云环境 ID / 店铺联系方式，不提交
+miniprogram/config.js

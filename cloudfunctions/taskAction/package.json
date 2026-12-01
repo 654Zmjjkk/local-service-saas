@@ -1,0 +1,9 @@
+{
+  "name": "taskAction",
+  "version": "1.0.0",
+  "description": "抢单 / 开始服务 / 完成服务（带条件原子更新）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

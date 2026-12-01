@@ -1,0 +1,9 @@
+{
+  "name": "bindCarrier",
+  "version": "1.0.0",
+  "description": "加入抢单池 / 修改昵称",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

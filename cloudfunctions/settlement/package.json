@@ -1,0 +1,9 @@
+{
+  "name": "settlement",
+  "version": "1.0.0",
+  "description": "店长端：本期统计 / 生成结算单 / 历史结算单",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

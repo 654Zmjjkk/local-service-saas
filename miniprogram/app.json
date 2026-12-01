@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/carrier/carrier",
+    "pages/detail/detail",
+    "pages/orders/orders",
+    "pages/orderDetail/orderDetail",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarTitleText": "服务预约",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f6f8"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "点单"
+      },
+      {
+        "pagePath": "pages/carrier/carrier",
+        "text": "接单"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "我的订单"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

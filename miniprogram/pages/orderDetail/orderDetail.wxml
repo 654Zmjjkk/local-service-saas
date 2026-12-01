@@ -1,0 +1,41 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <view wx:elif="{{!order}}" class="empty">订单不存在</view>
+
+  <block wx:else>
+    <view class="header">
+      <text class="title">{{order.status}}</text>
+      <text class="hint">订单号 {{order.order_no}}</text>
+    </view>
+
+    <view class="card">
+      <view class="card-main">
+        <view class="row">
+          <text class="row-label">套餐</text>
+          <text class="row-value">{{order.packet_snapshot.title}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">金额</text>
+          <text class="row-value">¥{{order.amount / 100}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">支付状态</text>
+          <text class="row-value">{{order.pay_status === 1 ? '已支付' : '未支付'}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">接单人</text>
+          <text class="row-value">{{order.carrier_name || '等待接单'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button
+      wx:if="{{order.status === '待确认'}}"
+      class="btn"
+      bindtap="onConfirm"
+    >确认完成</button>
+
+    <view wx:if="{{order.status === '已完成'}}" class="empty">服务已完成，感谢使用</view>
+  </block>
+</view>

@@ -1,0 +1,327 @@
+page {
+  background: #f5f6f8;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+.page {
+  padding: 24rpx 24rpx 64rpx;
+}
+
+.header {
+  padding: 16rpx 8rpx 32rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.hint {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.card-desc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.card-side {
+  text-align: right;
+  margin-left: 24rpx;
+}
+
+.price {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #e4393c;
+}
+
+.unit {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #aaaaaa;
+}
+
+.empty {
+  padding: 120rpx 40rpx;
+  text-align: center;
+  color: #999999;
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+
+.btn {
+  margin-top: 48rpx;
+  background: #07c160;
+  color: #ffffff;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+}
+
+.btn[disabled] {
+  background: #cccccc;
+  color: #ffffff;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 28rpx;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row-label {
+  color: #888888;
+}
+
+.row-value {
+  color: #1a1a1a;
+  font-weight: 500;
+}
+
+.section-title {
+  margin: 32rpx 8rpx 16rpx;
+  font-size: 26rpx;
+  color: #888888;
+}
+
+.btn-sm {
+  display: inline-block;
+  padding: 14rpx 32rpx;
+  background: #07c160;
+  color: #ffffff;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.input {
+  margin-top: 20rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #e5e5e5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.link {
+  color: #07c160;
+  font-size: 26rpx;
+}
+
+.tabs {
+  display: flex;
+  margin: 8rpx 0 8rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #666666;
+  background: #ffffff;
+  border-radius: 12rpx;
+  margin-right: 16rpx;
+}
+
+.tab:last-child {
+  margin-right: 0;
+}
+
+.tab-on {
+  background: #07c160;
+  color: #ffffff;
+}
+
+/* 分类横滑 */
+.cats {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+}
+
+.cat {
+  display: inline-block;
+  padding: 14rpx 32rpx;
+  margin-right: 16rpx;
+  background: #ffffff;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.cat-on {
+  background: #07c160;
+  color: #ffffff;
+}
+
+/* 商品图 */
+.thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  background: #f0f0f0;
+}
+
+.thumb-sm {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 10rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  background: #f0f0f0;
+}
+
+.thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #bbbbbb;
+  text-align: center;
+}
+
+.cover {
+  width: 100%;
+  height: 380rpx;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+  background: #eeeeee;
+}
+
+.contact {
+  margin-top: 32rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #07c160;
+}
+
+.row-btn {
+  margin-left: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.btn-gray {
+  background: #bbbbbb;
+}
+
+/* 平台切换（端游 / 手游） */
+.games {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.game {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  margin-right: 16rpx;
+  background: #ffffff;
+  border: 2rpx solid #eeeeee;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  color: #666666;
+  font-weight: 500;
+}
+
+.game:last-child {
+  margin-right: 0;
+}
+
+.game-on {
+  background: #07c160;
+  border-color: #07c160;
+  color: #ffffff;
+}
+
+/* 合规公告 */
+.notice {
+  display: flex;
+  align-items: center;
+  background: #fff7e6;
+  border-radius: 14rpx;
+  padding: 18rpx 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.notice-icon {
+  width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #ff9f1c;
+  color: #ffffff;
+  font-size: 22rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.notice-text {
+  font-size: 24rpx;
+  color: #a15c00;
+  line-height: 1.5;
+}
+
+/* 划线原价 */
+.origin-price {
+  display: block;
+  font-size: 22rpx;
+  color: #bbbbbb;
+  text-decoration: line-through;
+  margin-top: 4rpx;
+}
+
+/* 详情页里同一行显示 */
+.row-value .origin-price {
+  display: inline-block;
+  margin-left: 10rpx;
+  margin-top: 0;
+}

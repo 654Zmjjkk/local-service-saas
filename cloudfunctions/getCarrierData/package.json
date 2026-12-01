@@ -1,0 +1,9 @@
+{
+  "name": "getCarrierData",
+  "version": "1.0.0",
+  "description": "接单台：身份 + 订单池 + 我的任务",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

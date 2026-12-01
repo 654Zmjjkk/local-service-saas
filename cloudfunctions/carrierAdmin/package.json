@@ -1,0 +1,9 @@
+{
+  "name": "carrierAdmin",
+  "version": "1.0.0",
+  "description": "店长端打手管理：审核 / 分成比例",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
