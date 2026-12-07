@@ -54,10 +54,13 @@ exports.main = async (event) => {
     data.carrier_openid = OPENID
     data.carrier_name = carrier.nickname
     data.assigned_at = db.serverDate()
-  } else if (action === 'finish') {
-    // 完成服务：只有接单本人能推进
+  } else {
+    // start / finish：只有接单本人能推进自己的单
+    // （放进 where 条件里，判断与更新才是原子的）
     where.carrier_openid = OPENID
-    data.served_at = db.serverDate()
+    if (action === 'finish') {
+      data.served_at = db.serverDate()
+    }
   }
 
   const res = await db.collection('orders').where(where).update({ data })
