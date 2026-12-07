@@ -25,6 +25,10 @@ exports.main = async (event) => {
   if (!packet) {
     return { code: 404, message: '套餐不存在' }
   }
+  // 已下架的商品不允许下单（否则从前端仍可下单成功）
+  if (Number(packet.status) !== 1) {
+    return { code: 400, message: '该商品已下架' }
+  }
 
   const mockPay = !!event.mockPay
   const orderNo = 'O' + Date.now() + Math.floor(Math.random() * 900 + 100)

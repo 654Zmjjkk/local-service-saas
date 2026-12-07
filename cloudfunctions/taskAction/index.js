@@ -2,6 +2,7 @@ const cloud = require('wx-server-sdk')
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
+const _ = db.command
 
 // 状态流转规则：只允许按顺序推进
 const RULES = {
@@ -47,6 +48,8 @@ exports.main = async (event) => {
   if (action === 'accept') {
     // 抢单：记录接单人
     where.status = '待派单'
+    // 不允许抢自己下的单（放进 where 条件里，保证判断与更新是原子的）
+    where.openid = _.neq(OPENID)
     data.carrier_id = carrier._id
     data.carrier_openid = OPENID
     data.carrier_name = carrier.nickname
