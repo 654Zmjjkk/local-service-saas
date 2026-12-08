@@ -1,0 +1,9 @@
+{
+  "name": "bindAdmin",
+  "version": "1.0.0",
+  "description": "店长绑定：校验管理码并登记 openid",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

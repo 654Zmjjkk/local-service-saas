@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="role-card">
+    <text class="role-title">{{roleText}}</text>
+    <text class="role-hint" wx:if="{{role === 'carrier' && carrier}}">{{carrier.nickname}} · 分成 {{carrier.commission_rate}}%</text>
+    <text class="role-hint" wx:else>{{openid}}</text>
+  </view>
+
+  <view class="section-title">我的功能</view>
+
+  <view
+    class="card"
+    wx:for="{{menus}}"
+    wx:key="label"
+    data-index="{{index}}"
+    bindtap="onMenu"
+  >
+    <view class="card-main">
+      <text class="card-title">{{item.label}}</text>
+    </view>
+    <view class="card-side">
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{role !== 'admin'}}" class="bind-entry" bindtap="goBindAdmin">店长绑定</view>
+</view>

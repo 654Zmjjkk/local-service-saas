@@ -1,0 +1,9 @@
+{
+  "name": "getMe",
+  "version": "1.0.0",
+  "description": "识别当前用户角色：店长 / 打手 / 客户",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

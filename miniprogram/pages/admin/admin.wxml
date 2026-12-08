@@ -2,21 +2,22 @@
   <!-- 未授权 -->
   <block wx:if="{{!authorized}}">
     <view class="header">
-      <text class="title">店长入口</text>
-      <text class="hint">输入管理码查看经营数据与结算</text>
+      <text class="title">{{isAdmin ? '店长解锁' : '店长绑定'}}</text>
+      <text class="hint">{{isAdmin ? '你已是店长，输入管理码解锁后台' : '输入管理码，把这个微信号绑定为店长'}}</text>
     </view>
     <view class="card">
       <view class="card-main">
         <input
           class="input"
           password
-          placeholder="管理码（演示：888888）"
+          placeholder="管理码"
           value="{{code}}"
           bindinput="onCodeInput"
         />
       </view>
     </view>
-    <button class="btn" bindtap="onAuth">进入</button>
+    <button class="btn" bindtap="onAuth">{{isAdmin ? '解锁' : '绑定'}}</button>
+    <view class="tip">绑定后，这个微信号以后进入「我的」会直接看到店长功能</view>
   </block>
 
   <!-- 已授权 -->

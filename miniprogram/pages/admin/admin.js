@@ -3,6 +3,7 @@ const { call } = require('../../utils/cloud')
 Page({
   data: {
     authorized: false,
+    isAdmin: false,
     code: '',
     period: 'week',
     items: [],
@@ -14,11 +15,30 @@ Page({
   },
 
   onLoad() {
-    const saved = wx.getStorageSync('admin_code')
-    if (saved) {
-      this.setData({ authorized: true, code: saved })
-      this.loadAll()
-    }
+    this.bootstrap()
+  },
+
+  /**
+   * 进入页面先问服务端"我是谁"
+   * - 已是店长且有缓存口令 → 直接进后台
+   * - 已是店长但没口令     → 要求解锁（只为调用管理接口）
+   * - 还不是店长           → 展示绑定表单（输入管理码后写入 admins）
+   */
+  bootstrap() {
+    const self = this
+    return call('getMe')
+      .then(function (me) {
+        const isAdmin = me.role === 'admin'
+        const saved = wx.getStorageSync('admin_code')
+        self.setData({ isAdmin: isAdmin })
+        if (isAdmin && saved) {
+          self.setData({ authorized: true, code: saved })
+          self.loadAll()
+        }
+      })
+      .catch(function (err) {
+        wx.showToast({ title: err.message || '加载失败', icon: 'none' })
+      })
   },
 
   onCodeInput(e) {
@@ -26,13 +46,44 @@ Page({
   },
 
   onAuth() {
+    const self = this
     const code = (this.data.code || '').trim()
     if (!code) {
       wx.showToast({ title: '请输入管理码', icon: 'none' })
       return
     }
-    this.setData({ authorized: true })
-    this.loadAll()
+
+    wx.showLoading({ title: '验证中' })
+
+    if (this.data.isAdmin) {
+      // 已绑定：只校验口令能否调用管理接口
+      call('settlement', { code: code, action: 'stats', period: this.data.period })
+        .then(function () {
+          wx.hideLoading()
+          wx.setStorageSync('admin_code', code)
+          self.setData({ authorized: true })
+          self.loadAll()
+        })
+        .catch(function (err) {
+          wx.hideLoading()
+          wx.showToast({ title: err.message || '管理码不正确', icon: 'none' })
+        })
+      return
+    }
+
+    // 未绑定：校验口令 + 把当前 openid 登记为店长
+    call('bindAdmin', { code: code })
+      .then(function () {
+        wx.hideLoading()
+        wx.setStorageSync('admin_code', code)
+        self.setData({ authorized: true, isAdmin: true })
+        wx.showToast({ title: '已绑定为店长' })
+        self.loadAll()
+      })
+      .catch(function (err) {
+        wx.hideLoading()
+        wx.showToast({ title: err.message || '绑定失败', icon: 'none' })
+      })
   },
 
   loadAll() {
@@ -76,16 +127,6 @@ Page({
       .catch(function (err) {
         wx.showToast({ title: err.message || '商品加载失败', icon: 'none' })
       })
-  },
-
-  updatePacket(packetId, patch) {
-    const self = this
-    return call(
-      'packetAdmin',
-      Object.assign({ code: this.data.code, action: 'update', packetId: packetId }, patch)
-    ).then(function () {
-      return self.loadPackets()
-    })
   },
 
   loadCarriers() {
@@ -157,6 +198,16 @@ Page({
             wx.showToast({ title: err.message || '更新失败', icon: 'none' })
           })
       }
+    })
+  },
+
+  updatePacket(packetId, patch) {
+    const self = this
+    return call(
+      'packetAdmin',
+      Object.assign({ code: this.data.code, action: 'update', packetId: packetId }, patch)
+    ).then(function () {
+      return self.loadPackets()
     })
   },
 
