@@ -10,18 +10,18 @@ const ZONES = ['陪玩专区', '跑刀专区']
 
 // 全新环境时写入的示例商品
 const SEED_PACKETS = [
-  { shop_id: 'demo-shop', platform: '端游', category: '陪玩专区', cover: '', title: '1小时单陪', desc: '单人陪玩 1 小时（示例数据）', price: 8800, original_price: 12800, duration_min: 60, mode: '单人', difficulty: '普通', sort: 1, status: 1 },
-  { shop_id: 'demo-shop', platform: '端游', category: '陪玩专区', cover: '', title: '2小时单陪', desc: '单人陪玩 2 小时（示例数据）', price: 16800, original_price: 25600, duration_min: 120, mode: '单人', difficulty: '普通', sort: 2, status: 1 },
-  { shop_id: 'demo-shop', platform: '端游', category: '陪玩专区', cover: '', title: '双人组队 1 小时', desc: '两名打手陪玩 1 小时（示例数据）', price: 15800, original_price: 22800, duration_min: 60, mode: '组队', difficulty: '普通', sort: 3, status: 1 },
-  { shop_id: 'demo-shop', platform: '手游', category: '陪玩专区', cover: '', title: '手游陪玩 1 小时', desc: '手游端单人陪玩（示例数据）', price: 6800, original_price: 9800, duration_min: 60, mode: '单人', difficulty: '普通', sort: 4, status: 1 },
-  { shop_id: 'demo-shop', platform: '端游', category: '跑刀专区', cover: '', title: '1000万', desc: '跑刀带出 1000 万物资（示例数据）', price: 3300, original_price: 4980, duration_min: 60, mode: '跑刀', difficulty: '普通', sort: 11, status: 1 },
-  { shop_id: 'demo-shop', platform: '端游', category: '跑刀专区', cover: '', title: '3000万', desc: '跑刀带出 3000 万物资（示例数据）', price: 9900, original_price: 14800, duration_min: 120, mode: '跑刀', difficulty: '进阶', sort: 12, status: 1 }
+  { shop_id: 'demo-shop', platform: '端游', category: '陪玩专区', cover: '', unit_text: '', title: '1小时单陪', desc: '单人陪玩 1 小时（示例数据）', price: 8800, original_price: 12800, duration_min: 60, mode: '单人', difficulty: '普通', sort: 1, status: 1 },
+  { shop_id: 'demo-shop', platform: '端游', category: '陪玩专区', cover: '', unit_text: '', title: '2小时单陪', desc: '单人陪玩 2 小时（示例数据）', price: 16800, original_price: 25600, duration_min: 120, mode: '单人', difficulty: '普通', sort: 2, status: 1 },
+  { shop_id: 'demo-shop', platform: '端游', category: '陪玩专区', cover: '', unit_text: '', title: '双人组队 1 小时', desc: '两名打手陪玩 1 小时（示例数据）', price: 15800, original_price: 22800, duration_min: 60, mode: '组队', difficulty: '普通', sort: 3, status: 1 },
+  { shop_id: 'demo-shop', platform: '手游', category: '陪玩专区', cover: '', unit_text: '', title: '手游陪玩 1 小时', desc: '手游端单人陪玩（示例数据）', price: 6800, original_price: 9800, duration_min: 60, mode: '单人', difficulty: '普通', sort: 4, status: 1 },
+  { shop_id: 'demo-shop', platform: '端游', category: '跑刀专区', cover: '', unit_text: '1000万物资', title: '1000万', desc: '跑刀带出 1000 万物资（示例数据）', price: 3300, original_price: 4980, duration_min: 60, mode: '跑刀', difficulty: '普通', sort: 11, status: 1 },
+  { shop_id: 'demo-shop', platform: '端游', category: '跑刀专区', cover: '', unit_text: '3000万物资', title: '3000万', desc: '跑刀带出 3000 万物资（示例数据）', price: 9900, original_price: 14800, duration_min: 120, mode: '跑刀', difficulty: '进阶', sort: 12, status: 1 }
 ]
 
 // 老环境升级时要补的商品（按标题判断是否已存在）
 const PATCH_PACKETS = [
-  { platform: '端游', category: '陪玩专区', title: '1小时单陪', desc: '单人陪玩 1 小时（示例数据）', price: 8800, original_price: 12800, duration_min: 60, mode: '单人', difficulty: '普通', sort: 1, status: 1 },
-  { platform: '端游', category: '跑刀专区', title: '1000万', desc: '跑刀带出 1000 万物资（示例数据）', price: 3300, original_price: 4980, duration_min: 60, mode: '跑刀', difficulty: '普通', sort: 11, status: 1 }
+  { platform: '端游', category: '陪玩专区', unit_text: '', title: '1小时单陪', desc: '单人陪玩 1 小时（示例数据）', price: 8800, original_price: 12800, duration_min: 60, mode: '单人', difficulty: '普通', sort: 1, status: 1 },
+  { platform: '端游', category: '跑刀专区', unit_text: '1000万物资', title: '1000万', desc: '跑刀带出 1000 万物资（示例数据）', price: 3300, original_price: 4980, duration_min: 60, mode: '跑刀', difficulty: '普通', sort: 11, status: 1 }
 ]
 
 function sleep(ms) {
@@ -75,6 +75,10 @@ exports.main = async () => {
         }
         if (!p.category || ZONES.indexOf(p.category) === -1) {
           patch.category = '陪玩专区'
+        }
+        // 跑刀类商品（标题形如 1000万）自动补规格文案
+        if (!p.unit_text && /^\d+万$/.test(String(p.title || ''))) {
+          patch.unit_text = p.title + '物资'
         }
         if (Object.keys(patch).length > 0) {
           await db.collection('packets').doc(p._id).update({ data: patch })

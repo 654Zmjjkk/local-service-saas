@@ -31,8 +31,8 @@ App({
   },
 
   ensureDatabase() {
-    // v4：本次升级新增「专区」分类（陪玩专区 / 跑刀专区）并补齐示例商品
-    if (wx.getStorageSync('db_ready_v4')) {
+    // v5：跑刀类商品新增「规格文案」字段（如 1000万物资），替代分钟数展示
+    if (wx.getStorageSync('db_ready_v5')) {
       return Promise.resolve()
     }
     return wx.cloud
@@ -40,7 +40,7 @@ App({
       .then(function (res) {
         const result = (res && res.result) || {}
         if (result.code === 0) {
-          wx.setStorageSync('db_ready_v4', true)
+          wx.setStorageSync('db_ready_v5', true)
           console.log('[initDb] 数据库初始化完成', result.data)
         } else {
           console.warn('[initDb] 初始化返回异常', result)

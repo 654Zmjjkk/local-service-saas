@@ -28,8 +28,8 @@
           <text class="row-value">{{packet.category || '未分类'}}</text>
         </view>
         <view class="row">
-          <text class="row-label">服务时长</text>
-          <text class="row-value">{{packet.duration_min}} 分钟</text>
+          <text class="row-label">{{packet.unit_text ? '规格' : '服务时长'}}</text>
+          <text class="row-value">{{packet.unit_text ? packet.unit_text : packet.duration_min + ' 分钟'}}</text>
         </view>
         <view class="row">
           <text class="row-label">模式</text>

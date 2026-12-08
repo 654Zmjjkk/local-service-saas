@@ -6,7 +6,7 @@ const db = cloud.database()
 // 管理码：优先读云函数环境变量 ADMIN_CODE（推荐），未配置时回退到演示口令
 const ADMIN_CODE = process.env.ADMIN_CODE || '888888'
 
-const EDITABLE_FIELDS = ['title', 'desc', 'price', 'original_price', 'duration_min', 'platform', 'category', 'cover', 'sort', 'status']
+const EDITABLE_FIELDS = ['title', 'desc', 'price', 'original_price', 'duration_min', 'unit_text', 'platform', 'category', 'cover', 'sort', 'status']
 
 async function withCoverUrl(list) {
   const ids = list

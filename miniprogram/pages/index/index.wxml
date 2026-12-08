@@ -64,7 +64,7 @@
       <view class="card-side">
         <text class="price">¥{{item.price / 100}}</text>
         <text class="origin-price" wx:if="{{item.original_price}}">¥{{item.original_price / 100}}</text>
-        <text class="unit">{{item.platform}} · {{item.duration_min}}分钟</text>
+        <text class="unit">{{item.platform}} · {{item.unit_text ? item.unit_text : item.duration_min + ' 分钟'}}</text>
       </view>
     </view>
   </view>
