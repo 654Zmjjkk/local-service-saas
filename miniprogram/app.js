@@ -31,8 +31,8 @@ App({
   },
 
   ensureDatabase() {
-    // v3：本次升级新增了 platform（端游/手游）字段，需要再跑一次初始化做数据补齐
-    if (wx.getStorageSync('db_ready_v3')) {
+    // v4：本次升级新增「专区」分类（陪玩专区 / 跑刀专区）并补齐示例商品
+    if (wx.getStorageSync('db_ready_v4')) {
       return Promise.resolve()
     }
     return wx.cloud
@@ -40,7 +40,7 @@ App({
       .then(function (res) {
         const result = (res && res.result) || {}
         if (result.code === 0) {
-          wx.setStorageSync('db_ready_v3', true)
+          wx.setStorageSync('db_ready_v4', true)
           console.log('[initDb] 数据库初始化完成', result.data)
         } else {
           console.warn('[initDb] 初始化返回异常', result)

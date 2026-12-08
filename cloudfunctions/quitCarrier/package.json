@@ -1,0 +1,9 @@
+{
+  "name": "quitCarrier",
+  "version": "1.0.0",
+  "description": "退出接单（放弃打手身份）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

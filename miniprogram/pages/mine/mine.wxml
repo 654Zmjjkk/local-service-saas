@@ -22,5 +22,25 @@
     </view>
   </view>
 
+  <view class="section-title" wx:if="{{role === 'admin' || role === 'carrier'}}">账号</view>
+
+  <view class="card" wx:if="{{role === 'admin'}}" bindtap="onUnbindAdmin">
+    <view class="card-main">
+      <text class="card-title">解除店长绑定</text>
+    </view>
+    <view class="card-side">
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{role === 'carrier'}}" bindtap="onQuitCarrier">
+    <view class="card-main">
+      <text class="card-title">退出接单</text>
+    </view>
+    <view class="card-side">
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
   <view wx:if="{{role !== 'admin'}}" class="bind-entry" bindtap="goBindAdmin">店长绑定</view>
 </view>

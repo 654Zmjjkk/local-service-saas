@@ -1,0 +1,9 @@
+{
+  "name": "unbindAdmin",
+  "version": "1.0.0",
+  "description": "解除当前微信的店长绑定",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

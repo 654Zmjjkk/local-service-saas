@@ -84,5 +84,54 @@ Page({
 
   goBindAdmin() {
     wx.navigateTo({ url: '/pages/admin/admin' })
+  },
+
+  onUnbindAdmin() {
+    const self = this
+    wx.showModal({
+      title: '解除店长绑定',
+      content: '解除后需要重新输入管理码才能进入后台',
+      success: function (res) {
+        if (!res.confirm) {
+          return
+        }
+        wx.showLoading({ title: '处理中' })
+        call('unbindAdmin')
+          .then(function () {
+            wx.hideLoading()
+            wx.removeStorageSync('admin_code')
+            wx.showToast({ title: '已解除' })
+            self.refresh()
+          })
+          .catch(function (err) {
+            wx.hideLoading()
+            wx.showToast({ title: err.message || '操作失败', icon: 'none' })
+          })
+      }
+    })
+  },
+
+  onQuitCarrier() {
+    const self = this
+    wx.showModal({
+      title: '退出接单',
+      content: '退出后不能再接单，重新接单需要再次申请并通过审核',
+      success: function (res) {
+        if (!res.confirm) {
+          return
+        }
+        wx.showLoading({ title: '处理中' })
+        call('quitCarrier')
+          .then(function () {
+            wx.hideLoading()
+            wx.showToast({ title: '已退出接单' })
+            self.refresh()
+          })
+          .catch(function (err) {
+            wx.hideLoading()
+            wx.showToast({ title: err.message || '操作失败', icon: 'none' })
+          })
+      }
+    })
   }
 })

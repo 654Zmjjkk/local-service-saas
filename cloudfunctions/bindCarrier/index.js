@@ -25,16 +25,17 @@ exports.main = async (event) => {
   if (found.data.length > 0) {
     const carrier = found.data[0]
     // 已申请过：只允许改昵称，状态不变（避免被拒绝的人靠改名绕过审核）
-    if (nickname !== carrier.nickname) {
-      await col.doc(carrier._id).update({ data: { nickname: nickname } })
+    // 例外：主动退出过的（status=3）重新申请时，回到「待审核」
+    const patch = { nickname: nickname }
+    let nextStatus = Number(carrier.status)
+    if (nextStatus === 3) {
+      patch.status = 0
+      nextStatus = 0
     }
+    await col.doc(carrier._id).update({ data: patch })
     return {
       code: 0,
-      data: {
-        carrierId: carrier._id,
-        nickname: nickname,
-        status: Number(carrier.status)
-      }
+      data: { carrierId: carrier._id, nickname: nickname, status: nextStatus }
     }
   }
 
